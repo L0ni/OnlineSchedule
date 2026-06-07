@@ -1,0 +1,64 @@
+﻿@model OnlineSchedule.Models.Lesson
+
+@{
+    ViewData["Title"] = "Редактировать занятие";
+}
+
+<div class="page-title fade-up">
+    <div>
+        <h1>Редактировать занятие</h1>
+        <p class="page-subtitle">Измените нужные данные занятия.</p>
+    </div>
+</div>
+
+<div class="modern-card fade-up">
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="GroupId"></label>
+        <select asp-for="GroupId" asp-items="ViewBag.Groups" class="form-control"></select>
+        <span asp-validation-for="GroupId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TeacherId"></label>
+        <select asp-for="TeacherId" asp-items="ViewBag.Teachers" class="form-control"></select>
+        <span asp-validation-for="TeacherId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="SubjectId"></label>
+        <select asp-for="SubjectId" asp-items="ViewBag.Subjects" class="form-control"></select>
+        <span asp-validation-for="SubjectId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="RoomId"></label>
+        <select asp-for="RoomId" asp-items="ViewBag.Rooms" class="form-control"></select>
+        <span asp-validation-for="RoomId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Date"></label>
+        <input asp-for="Date" type="date" class="form-control" />
+        <span asp-validation-for="Date" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="StartTime"></label>
+        <input asp-for="StartTime" type="time" class="form-control" />
+        <span asp-validation-for="StartTime" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="EndTime"></label>
+        <input asp-for="EndTime" type="time" class="form-control" />
+        <span asp-validation-for="EndTime" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-warning">Сохранить</button>
+    <a asp-action="Index" class="btn btn-secondary">Назад</a>
+</form>
+</div>

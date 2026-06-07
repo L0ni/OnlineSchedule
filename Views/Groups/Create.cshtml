@@ -1,0 +1,18 @@
+﻿@model OnlineSchedule.Models.Group
+
+@{
+    ViewData["Title"] = "Добавить группу";
+}
+
+<h1>Добавить группу</h1>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a asp-action="Index" class="btn btn-secondary">Назад</a>
+</form>

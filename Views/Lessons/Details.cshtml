@@ -1,0 +1,67 @@
+﻿@model OnlineSchedule.Models.Lesson
+
+@{
+    ViewData["Title"] = "Информация о занятии";
+}
+
+<div class="page-title fade-up">
+    <div>
+        <h1>Информация о занятии</h1>
+        <p class="page-subtitle">Подробные сведения о выбранном занятии.</p>
+    </div>
+</div>
+
+<div class="modern-card fade-up">
+    <table class="table">
+        <tr>
+            <th>Предмет</th>
+            <td>@Model.Subject?.Name</td>
+        </tr>
+
+        <tr>
+            <th>Преподаватель</th>
+            <td>@Model.Teacher?.FullName</td>
+        </tr>
+
+        <tr>
+            <th>Группа</th>
+            <td>
+                <span class="badge-soft-info">@Model.Group?.Name</span>
+            </td>
+        </tr>
+
+        <tr>
+            <th>Аудитория</th>
+            <td>
+                <span class="badge-soft-success">@Model.Room?.Name</span>
+            </td>
+        </tr>
+
+        <tr>
+            <th>Дата</th>
+            <td>
+                <span class="badge-soft-primary">@Model.Date.ToString("dd.MM.yyyy")</span>
+            </td>
+        </tr>
+
+        <tr>
+            <th>Время</th>
+            <td>
+                <strong>@Model.StartTime.ToString(@"hh\:mm") - @Model.EndTime.ToString(@"hh\:mm")</strong>
+            </td>
+        </tr>
+    </table>
+
+    <div class="d-flex flex-wrap gap-2 mt-3">
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                Изменить
+            </a>
+        }
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Назад
+        </a>
+    </div>
+</div>

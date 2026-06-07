@@ -1,0 +1,57 @@
+﻿@model OnlineSchedule.Models.Lesson
+
+@{
+    ViewData["Title"] = "Удалить занятие";
+}
+
+<div class="page-title fade-up">
+    <div>
+        <h1>Удалить занятие</h1>
+        <p class="page-subtitle">Подтвердите удаление выбранного занятия.</p>
+    </div>
+</div>
+
+<div class="modern-card fade-up">
+    <div class="alert alert-danger">
+        Вы действительно хотите удалить это занятие?
+    </div>
+
+    <table class="table">
+        <tr>
+            <th>Предмет</th>
+            <td>@Model.Subject?.Name</td>
+        </tr>
+
+        <tr>
+            <th>Преподаватель</th>
+            <td>@Model.Teacher?.FullName</td>
+        </tr>
+
+        <tr>
+            <th>Группа</th>
+            <td>@Model.Group?.Name</td>
+        </tr>
+
+        <tr>
+            <th>Аудитория</th>
+            <td>@Model.Room?.Name</td>
+        </tr>
+
+        <tr>
+            <th>Дата</th>
+            <td>@Model.Date.ToString("dd.MM.yyyy")</td>
+        </tr>
+
+        <tr>
+            <th>Время</th>
+            <td>@Model.StartTime.ToString(@"hh\:mm") - @Model.EndTime.ToString(@"hh\:mm")</td>
+        </tr>
+    </table>
+
+    <form asp-action="Delete" method="post" class="d-flex flex-wrap gap-2 mt-3">
+        <input type="hidden" asp-for="Id" />
+
+        <button type="submit" class="btn btn-danger">Удалить</button>
+        <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>

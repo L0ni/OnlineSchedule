@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<section class="hero-section fade-up">
+    <div class="hero-content">
+        <span class="hero-label">Современная система расписания</span>
+
+        <h1>Онлайн-расписание занятий</h1>
+
+        <p>
+            Удобное веб-приложение для просмотра, добавления и управления учебным расписанием.
+        </p>
+
+        <div class="hero-actions">
+            <a asp-controller="Lessons" asp-action="Index" class="btn btn-light btn-lg">
+                Открыть расписание
+            </a>
+
+            <a asp-controller="Lessons" asp-action="Week" class="btn btn-outline-light btn-lg">
+                Посмотреть по дням
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="stats-grid fade-up">
+    <div class="stat-card centered-stat-card">
+        <div class="stat-label large-stat-label">Просмотр расписания</div>
+    </div>
+
+    <div class="stat-card centered-stat-card">
+        <div class="stat-label large-stat-label">Управление занятиями</div>
+    </div>
+
+    <div class="stat-card centered-stat-card">
+        <div class="stat-label large-stat-label">Экспорт и печать</div>
+    </div>
+</section>

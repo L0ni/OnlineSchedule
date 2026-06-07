@@ -1,0 +1,25 @@
+﻿@model OnlineSchedule.Models.Subject
+
+@{
+    ViewData["Title"] = "Удалить предмет";
+}
+
+<div class="page-title fade-up">
+    <div>
+        <h1>Удалить предмет</h1>
+        <p class="page-subtitle">Подтвердите удаление учебного предмета.</p>
+    </div>
+</div>
+
+<div class="modern-card fade-up">
+    <div class="alert alert-danger">
+        Вы действительно хотите удалить предмет <strong>@Model.Name</strong>?
+    </div>
+
+    <form asp-action="Delete" method="post" class="d-flex flex-wrap gap-2">
+        <input type="hidden" asp-for="Id" />
+
+        <button type="submit" class="btn btn-danger">Удалить</button>
+        <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>

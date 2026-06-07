@@ -1,0 +1,82 @@
+﻿@model IEnumerable<OnlineSchedule.Models.Lesson>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Печать расписания</title>
+
+    <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 30px;
+            }
+
+            h1 {
+                text-align: center;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            th, td {
+                border: 1px solid #333;
+                padding: 8px;
+                font-size: 14px;
+            }
+
+            th {
+                background: #eee;
+            }
+
+            .print-button {
+                margin-bottom: 20px;
+            }
+
+            @@media print {
+                .print-button {
+                    display: none;
+                }
+            }
+    </style>
+</head>
+
+<body>
+    <button class="print-button" onclick="window.print()">Печать / сохранить в PDF</button>
+
+    <h1>Расписание занятий</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Дата</th>
+                <th>Время</th>
+                <th>Предмет</th>
+                <th>Преподаватель</th>
+                <th>Группа</th>
+                <th>Аудитория</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Date.ToString("dd.MM.yyyy")</td>
+                    <td>@item.StartTime.ToString(@"hh\:mm") - @item.EndTime.ToString(@"hh\:mm")</td>
+                    <td>@item.Subject?.Name</td>
+                    <td>@item.Teacher?.FullName</td>
+                    <td>@item.Group?.Name</td>
+                    <td>@item.Room?.Name</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

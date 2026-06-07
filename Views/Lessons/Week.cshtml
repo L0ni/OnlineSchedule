@@ -1,0 +1,72 @@
+﻿@model IEnumerable<OnlineSchedule.Models.Lesson>
+
+@{
+    ViewData["Title"] = "Расписание по дням";
+
+    var groupedLessons = Model
+        .GroupBy(l => l.Date.Date)
+        .OrderBy(g => g.Key)
+        .ToList();
+}
+
+<div class="page-title fade-up">
+    <div>
+        <h1>Расписание по дням</h1>
+        <p class="page-subtitle">
+            Удобный просмотр занятий, сгруппированных по датам.
+        </p>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary">Назад к таблице</a>
+</div>
+
+@if (!groupedLessons.Any())
+{
+    <div class="modern-card fade-up">
+        <h4>Занятий пока нет</h4>
+        <p class="text-muted mb-0">
+            Добавьте занятия через панель администратора.
+        </p>
+    </div>
+}
+else
+{
+    foreach (var day in groupedLessons)
+    {
+        <div class="day-card mb-4">
+            <div class="day-header">
+                @day.Key.ToString("dddd, dd.MM.yyyy")
+            </div>
+
+            <div class="card-body">
+                @foreach (var lesson in day.OrderBy(l => l.StartTime))
+                {
+                    <div class="lesson-card mb-3">
+                        <div class="d-flex justify-content-between flex-wrap gap-2">
+                            <h5 class="mb-2">@lesson.Subject?.Name</h5>
+
+                            <span class="badge-soft-primary">
+                                @lesson.StartTime.ToString(@"hh\:mm") - @lesson.EndTime.ToString(@"hh\:mm")
+                            </span>
+                        </div>
+
+                        <p class="mb-1">
+                            <strong>Преподаватель:</strong>
+                            @lesson.Teacher?.FullName
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Группа:</strong>
+                            @lesson.Group?.Name
+                        </p>
+
+                        <p class="mb-0">
+                            <strong>Аудитория:</strong>
+                            @lesson.Room?.Name
+                        </p>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+}

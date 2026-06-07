@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - OnlineSchedule</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+    <div class="app-shell">
+        <header class="app-header">
+            <nav class="navbar navbar-expand-lg custom-navbar">
+                <div class="container">
+                    <a class="navbar-brand brand-logo" asp-controller="Home" asp-action="Index">
+                        <span class="brand-icon">OS</span>
+                        <span class="brand-text">OnlineSchedule</span>
+                    </a>
+
+                    <button class="navbar-toggler custom-toggler"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#mainNavbar"
+                            aria-controls="mainNavbar"
+                            aria-expanded="false"
+                            aria-label="Меню">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="mainNavbar">
+                        <ul class="navbar-nav ms-auto align-items-lg-center main-menu">
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="Index">Главная</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Lessons" asp-action="Index">Расписание</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Lessons" asp-action="Week">По дням</a>
+                            </li>
+
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                        Управление
+                                    </a>
+
+                                    <ul class="dropdown-menu custom-dropdown">
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="Groups" asp-action="Index">Группы</a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="Teachers" asp-action="Index">Преподаватели</a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="Subjects" asp-action="Index">Предметы</a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="Rooms" asp-action="Index">Аудитории</a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            }
+
+                            @if (User.Identity != null && User.Identity.IsAuthenticated)
+                            {
+                                <li class="nav-item user-name">
+                                    <span>@User.Identity.Name</span>
+                                </li>
+
+                                <li class="nav-item">
+                                    <form asp-controller="Account" asp-action="Logout" method="post">
+                                        <button type="submit" class="btn btn-outline-light btn-sm logout-btn">
+                                            Выйти
+                                        </button>
+                                    </form>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item">
+                                    <a class="btn btn-light btn-sm login-btn" asp-controller="Account" asp-action="Login">
+                                        Войти
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="btn btn-sm register-btn active-register-btn" asp-controller="Account" asp-action="Register">
+                                        Регистрация
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="container page-container fade-in">
+                @RenderBody()
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <div class="container">
+                <span>© 2026 OnlineSchedule</span>
+                <span class="footer-dot">•</span>
+                <span>Система онлайн-расписания</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+        const rows = document.querySelectorAll(".animated-row");
+
+        rows.forEach((row, index) => {
+        row.style.animationDelay = `${index * 0.05}s`;
+        });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
