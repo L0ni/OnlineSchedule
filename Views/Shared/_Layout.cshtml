@@ -1,4 +1,25 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.AspNetCore.Identity
+@using OnlineSchedule.Models
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    var currentLayoutUser =
+        User.Identity?.IsAuthenticated == true
+            ? await UserManager.GetUserAsync(User)
+            : null;
+
+    var layoutInitial = "U";
+
+    if (!string.IsNullOrWhiteSpace(currentLayoutUser?.FullName))
+    {
+        layoutInitial = currentLayoutUser.FullName
+            .Trim()
+            .Substring(0, 1)
+            .ToUpper();
+    }
+}
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="utf-8" />
@@ -70,13 +91,41 @@
 
                             @if (User.Identity != null && User.Identity.IsAuthenticated)
                             {
-                                <li class="nav-item user-name">
-                                    <span>@User.Identity.Name</span>
+                                <li class="nav-item">
+                                    <a asp-controller="Profile"
+                                       asp-action="Index"
+                                       class="nav-profile-link">
+
+                                        <span class="nav-profile-avatar">
+                                            @if (!string.IsNullOrWhiteSpace(currentLayoutUser?.AvatarPath))
+                                            {
+                                                <img src="@currentLayoutUser.AvatarPath"
+                                                     alt="Аватар" />
+                                            }
+                                            else
+                                            {
+                                                <span>@layoutInitial</span>
+                                            }
+                                        </span>
+
+                                        <span class="nav-profile-details">
+                                            <span class="nav-profile-name">
+                                                @(currentLayoutUser?.FullName ?? User.Identity.Name)
+                                            </span>
+
+                                            <span class="nav-profile-caption">
+                                                Мой профиль
+                                            </span>
+                                        </span>
+                                    </a>
                                 </li>
 
                                 <li class="nav-item">
-                                    <form asp-controller="Account" asp-action="Logout" method="post">
-                                        <button type="submit" class="btn btn-outline-light btn-sm logout-btn">
+                                    <form asp-controller="Account"
+                                          asp-action="Logout"
+                                          method="post">
+                                        <button type="submit"
+                                                class="btn btn-outline-light btn-sm logout-btn">
                                             Выйти
                                         </button>
                                     </form>

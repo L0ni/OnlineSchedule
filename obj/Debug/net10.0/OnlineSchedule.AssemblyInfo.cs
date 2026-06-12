@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OnlineSchedule")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cc70da414f3ee07295fd97b5f996311a97307a4f")]
 [assembly: System.Reflection.AssemblyProductAttribute("OnlineSchedule")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OnlineSchedule")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

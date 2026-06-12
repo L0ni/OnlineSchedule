@@ -1,0 +1,290 @@
+﻿@model OnlineSchedule.ViewModels.EditProfileViewModel
+
+@{
+    ViewData["Title"] = "Редактирование профиля";
+
+    var nameParts = Model.FullName
+        .Split(
+            ' ',
+            StringSplitOptions.RemoveEmptyEntries);
+
+    var initials = string.Concat(
+        nameParts
+            .Take(2)
+            .Select(part => char.ToUpper(part[0])));
+
+    if (string.IsNullOrWhiteSpace(initials))
+    {
+        initials = "U";
+    }
+}
+
+<div class="page-title fade-up">
+    <div>
+        <span class="profile-section-label">
+            Личный кабинет
+        </span>
+
+        <h1>Редактирование профиля</h1>
+
+        <p class="page-subtitle">
+            Измените персональные данные и фотографию профиля.
+        </p>
+    </div>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Вернуться в профиль
+    </a>
+</div>
+
+<form asp-action="Edit"
+      method="post"
+      enctype="multipart/form-data"
+      class="profile-edit-form">
+
+    <div asp-validation-summary="ModelOnly"
+         class="alert alert-danger"
+         role="alert">
+    </div>
+
+    <div class="profile-edit-grid">
+        <aside class="modern-card avatar-editor-card fade-up">
+            <div class="avatar-preview-wrapper">
+                <img id="avatarPreviewImage"
+                     src="@(Model.CurrentAvatarPath ?? string.Empty)"
+                     alt="Предпросмотр аватара"
+                     class="profile-avatar-image
+                @(string.IsNullOrWhiteSpace(Model.CurrentAvatarPath)
+                         ? "d-none"
+                         : "")" />
+
+                <div id="avatarPreviewFallback"
+                     class="profile-avatar-fallback
+                    @(string.IsNullOrWhiteSpace(Model.CurrentAvatarPath)
+                         ? ""
+                         : "d-none")">
+                    @initials
+                </div>
+            </div>
+
+            <h2>Фотография</h2>
+
+            <p class="avatar-upload-description">
+                Выберите квадратное изображение JPG, PNG или WEBP.
+                Максимальный размер — 5 МБ.
+            </p>
+
+            <div class="avatar-file-field">
+                <label asp-for="AvatarFile"
+                       class="avatar-file-button">
+                    Выбрать фотографию
+                </label>
+
+                <input asp-for="AvatarFile"
+                       class="avatar-file-input"
+                       accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+
+                <span id="avatarFileName"
+                      class="avatar-file-name">
+                    Файл не выбран
+                </span>
+
+                <span asp-validation-for="AvatarFile"
+                      class="text-danger">
+                </span>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.CurrentAvatarPath))
+            {
+                <div class="form-check avatar-remove-check">
+                    <input asp-for="RemoveAvatar"
+                           class="form-check-input" />
+
+                    <label asp-for="RemoveAvatar"
+                           class="form-check-label">
+                    </label>
+                </div>
+            }
+        </aside>
+
+        <section class="modern-card profile-fields-card fade-up">
+            <div class="profile-section-heading">
+                <div>
+                    <span class="profile-section-label">
+                        Персональные данные
+                    </span>
+
+                    <h2>Основная информация</h2>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="FullName"></label>
+
+                <input asp-for="FullName"
+                       class="form-control"
+                       placeholder="Введите ФИО" />
+
+                <span asp-validation-for="FullName"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Email"></label>
+
+                <input asp-for="Email"
+                       class="form-control profile-readonly-input"
+                       readonly />
+
+                <small class="profile-field-help">
+                    Email используется для входа в систему и
+                    изменяется отдельно.
+                </small>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="PhoneNumber"></label>
+
+                <input asp-for="PhoneNumber"
+                       class="form-control"
+                       placeholder="+7 (___) ___-__-__" />
+
+                <span asp-validation-for="PhoneNumber"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-4">
+                <div class="profile-textarea-heading">
+                    <label asp-for="Bio"></label>
+
+                    <span id="bioCounter"
+                          class="profile-character-counter">
+                        0 / 500
+                    </span>
+                </div>
+
+                <textarea asp-for="Bio"
+                          class="form-control profile-bio-input"
+                          rows="6"
+                          maxlength="500"
+                          placeholder="Расскажите немного о себе"></textarea>
+
+                <span asp-validation-for="Bio"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="profile-form-actions">
+                <button type="submit"
+                        class="btn btn-primary">
+                    Сохранить изменения
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Отмена
+                </a>
+            </div>
+        </section>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync(
+            "_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const avatarInput =
+                document.getElementById("AvatarFile");
+
+            const avatarImage =
+                document.getElementById("avatarPreviewImage");
+
+            const avatarFallback =
+                document.getElementById("avatarPreviewFallback");
+
+            const avatarFileName =
+                document.getElementById("avatarFileName");
+
+            const removeAvatar =
+                document.getElementById("RemoveAvatar");
+
+            const bioInput =
+                document.getElementById("Bio");
+
+            const bioCounter =
+                document.getElementById("bioCounter");
+
+            function updateBioCounter() {
+                if (!bioInput || !bioCounter) {
+                    return;
+                }
+
+                bioCounter.textContent =
+                    `${bioInput.value.length} / 500`;
+            }
+
+            updateBioCounter();
+
+            bioInput?.addEventListener(
+                "input",
+                updateBioCounter);
+
+            avatarInput?.addEventListener(
+                "change",
+                function () {
+                    const file = this.files?.[0];
+
+                    if (!file) {
+                        avatarFileName.textContent =
+                            "Файл не выбран";
+
+                        return;
+                    }
+
+                    const maxFileSize =
+                        5 * 1024 * 1024;
+
+                    if (file.size > maxFileSize) {
+                        alert(
+                            "Размер фотографии не должен превышать 5 МБ.");
+
+                        this.value = "";
+
+                        avatarFileName.textContent =
+                            "Файл не выбран";
+
+                        return;
+                    }
+
+                    avatarFileName.textContent =
+                        file.name;
+
+                    if (removeAvatar) {
+                        removeAvatar.checked = false;
+                    }
+
+                    const reader = new FileReader();
+
+                    reader.onload = function (event) {
+                        avatarImage.src =
+                            event.target.result;
+
+                        avatarImage.classList.remove(
+                            "d-none");
+
+                        avatarFallback.classList.add(
+                            "d-none");
+                    };
+
+                    reader.readAsDataURL(file);
+                });
+        });
+    </script>
+}

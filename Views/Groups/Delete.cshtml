@@ -4,13 +4,22 @@
     ViewData["Title"] = "Удалить группу";
 }
 
-<h1>Удалить группу</h1>
+<div class="page-title fade-up">
+    <div>
+        <h1>Удалить группу</h1>
+        <p class="page-subtitle">Подтвердите удаление группы.</p>
+    </div>
+</div>
 
-<p>Вы действительно хотите удалить группу <strong>@Model.Name</strong>?</p>
+<div class="modern-card fade-up">
+    <div class="alert alert-danger">
+        Вы действительно хотите удалить группу <strong>@Model.Name</strong>?
+    </div>
 
-<form asp-action="Delete" method="post">
-    <input type="hidden" asp-for="Id" />
+    <form asp-action="Delete" method="post" class="d-flex flex-wrap gap-2">
+        <input type="hidden" asp-for="Id" />
 
-    <button type="submit" class="btn btn-danger">Удалить</button>
-    <a asp-action="Index" class="btn btn-secondary">Отмена</a>
-</form>
+        <button type="submit" class="btn btn-danger">Удалить</button>
+        <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>

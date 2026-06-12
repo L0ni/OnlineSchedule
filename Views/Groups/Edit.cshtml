@@ -4,17 +4,31 @@
     ViewData["Title"] = "Редактировать группу";
 }
 
-<h1>Редактировать группу</h1>
+<div>
+    <h1>Редактировать группу</h1>
+    <p class="page-subtitle">Измените название группы.</p>
+</div>
+</div>
 
-<form asp-action="Edit" method="post">
-    <input type="hidden" asp-for="Id" />
+<div class="modern-card fade-up">
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
 
-    <div class="mb-3">
-        <label asp-for="Name"></label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name" class="text-danger"></span>
-    </div>
+        <div class="mb-3">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
 
-    <button type="submit" class="btn btn-warning">Сохранить</button>
-    <a asp-action="Index" class="btn btn-secondary">Назад</a>
-</form>
+        <div class="d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-warning">Сохранить</button>
+            <a asp-action="Index" class="btn btn-secondary">Назад</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

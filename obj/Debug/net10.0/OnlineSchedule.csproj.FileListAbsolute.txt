@@ -231,4 +231,5 @@ C:\C#\OnlineSchedule\OnlineSchedule\bin\Debug\net10.0\Microsoft.AspNetCore.Ident
 C:\C#\OnlineSchedule\OnlineSchedule\bin\Debug\net10.0\RBush.dll
 C:\C#\OnlineSchedule\OnlineSchedule\bin\Debug\net10.0\SixLabors.Fonts.dll
 C:\C#\OnlineSchedule\OnlineSchedule\bin\Debug\net10.0\System.IO.Packaging.dll
-C:\C#\OnlineSchedule\OnlineSchedule\obj\Debug\net10.0\compressed\wdv8fbgq1s-{0}-gnts24oyvq-gnts24oyvq.gz
+C:\C#\OnlineSchedule\OnlineSchedule\obj\Debug\net10.0\OnlineSchedule.sourcelink.json
+C:\C#\OnlineSchedule\OnlineSchedule\obj\Debug\net10.0\compressed\wdv8fbgq1s-{0}-usnrubplqv-usnrubplqv.gz
