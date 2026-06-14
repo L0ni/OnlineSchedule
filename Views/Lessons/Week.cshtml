@@ -1,72 +1,188 @@
-﻿@model IEnumerable<OnlineSchedule.Models.Lesson>
+﻿@model OnlineSchedule.ViewModels.CalendarViewModel
+@using System.Globalization
 
 @{
-    ViewData["Title"] = "Расписание по дням";
+    ViewData["Title"] = "Календарь расписания";
 
-    var groupedLessons = Model
-        .GroupBy(l => l.Date.Date)
-        .OrderBy(g => g.Key)
-        .ToList();
+    var russianCulture = new CultureInfo("ru-RU");
+
+    var monthTitle = Model.SelectedMonth
+        .ToString("MMMM yyyy", russianCulture);
+
+    monthTitle = russianCulture.TextInfo
+        .ToTitleCase(monthTitle);
+
+    var weekDays = new[]
+    {
+        "ПН",
+        "ВТ",
+        "СР",
+        "ЧТ",
+        "ПТ",
+        "СБ",
+        "ВС"
+    };
 }
 
 <div class="page-title fade-up">
     <div>
+        <span class="calendar-page-label">
+            Учебный календарь
+        </span>
+
         <h1>Расписание по дням</h1>
+
         <p class="page-subtitle">
-            Удобный просмотр занятий, сгруппированных по датам.
+            Просмотр учебных занятий в формате календарной сетки.
         </p>
     </div>
 
-    <a asp-action="Index" class="btn btn-secondary">Назад к таблице</a>
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Назад к таблице
+    </a>
 </div>
 
-@if (!groupedLessons.Any())
-{
-    <div class="modern-card fade-up">
-        <h4>Занятий пока нет</h4>
-        <p class="text-muted mb-0">
-            Добавьте занятия через панель администратора.
-        </p>
+<div class="calendar-navigation fade-up">
+    <a asp-action="Week"
+       asp-route-month="@Model.PreviousMonth.ToString("yyyy-MM-dd")"
+       class="calendar-navigation-button">
+        <span class="calendar-navigation-arrow">←</span>
+        <span>Предыдущий месяц</span>
+    </a>
+
+    <div class="calendar-current-month">
+        <span class="calendar-current-month-label">
+            Текущий период
+        </span>
+
+        <h2>@monthTitle</h2>
     </div>
-}
-else
-{
-    foreach (var day in groupedLessons)
-    {
-        <div class="day-card mb-4">
-            <div class="day-header">
-                @day.Key.ToString("dddd, dd.MM.yyyy")
+
+    <a asp-action="Week"
+       asp-route-month="@Model.NextMonth.ToString("yyyy-MM-dd")"
+       class="calendar-navigation-button calendar-navigation-button-next">
+        <span>Следующий месяц</span>
+        <span class="calendar-navigation-arrow">→</span>
+    </a>
+</div>
+
+<div class="schedule-calendar-wrapper fade-up">
+    <div class="schedule-calendar">
+        @foreach (var weekDay in weekDays)
+        {
+            <div class="schedule-calendar-weekday">
+                @weekDay
             </div>
+        }
 
-            <div class="card-body">
-                @foreach (var lesson in day.OrderBy(l => l.StartTime))
-                {
-                    <div class="lesson-card mb-3">
-                        <div class="d-flex justify-content-between flex-wrap gap-2">
-                            <h5 class="mb-2">@lesson.Subject?.Name</h5>
+        @foreach (var day in Model.Days)
+        {
+            var dayClasses = new List<string>
+            {
+                "schedule-calendar-day"
+            };
 
-                            <span class="badge-soft-primary">
-                                @lesson.StartTime.ToString(@"hh\:mm") - @lesson.EndTime.ToString(@"hh\:mm")
+            if (!day.IsCurrentMonth)
+            {
+                dayClasses.Add("schedule-calendar-day-muted");
+            }
+
+            if (day.IsToday)
+            {
+                dayClasses.Add("schedule-calendar-day-today");
+            }
+
+            if (day.IsWeekend)
+            {
+                dayClasses.Add("schedule-calendar-day-weekend");
+            }
+
+            <div class="@string.Join(" ", dayClasses)">
+                <div class="schedule-calendar-day-header">
+                    <div>
+                        @if (day.IsToday)
+                        {
+                            <span class="calendar-today-label">
+                                Сегодня
                             </span>
-                        </div>
-
-                        <p class="mb-1">
-                            <strong>Преподаватель:</strong>
-                            @lesson.Teacher?.FullName
-                        </p>
-
-                        <p class="mb-1">
-                            <strong>Группа:</strong>
-                            @lesson.Group?.Name
-                        </p>
-
-                        <p class="mb-0">
-                            <strong>Аудитория:</strong>
-                            @lesson.Room?.Name
-                        </p>
+                        }
                     </div>
+
+                    <span class="schedule-calendar-day-number">
+                        @day.Date.Day
+                    </span>
+                </div>
+
+                <div class="schedule-calendar-lessons">
+                    @if (day.Lessons.Any())
+                    {
+                        @foreach (var lesson in day.Lessons)
+                        {
+                            <a asp-action="Details"
+                               asp-route-id="@lesson.Id"
+                               class="schedule-calendar-lesson">
+
+                                <div class="schedule-calendar-lesson-top">
+                                    <span class="schedule-calendar-lesson-time">
+                                        @lesson.StartTime.ToString(@"hh\:mm")
+                                    </span>
+
+                                    <span class="schedule-calendar-lesson-room">
+                                        @lesson.Room?.Name
+                                    </span>
+                                </div>
+
+                                <div class="schedule-calendar-lesson-subject">
+                                    @lesson.Subject?.Name
+                                </div>
+
+                                <div class="schedule-calendar-lesson-details">
+                                    <span>
+                                        @lesson.Group?.Name
+                                    </span>
+
+                                    <span>
+                                        @lesson.Teacher?.FullName
+                                    </span>
+                                </div>
+                            </a>
+                        }
+                    }
+                    else
+                    {
+                        <div class="schedule-calendar-empty">
+                            
+                        </div>
+                    }
+                </div>
+
+                @if (User.IsInRole("Admin") && day.IsCurrentMonth)
+                {
+                    <a asp-action="Create"
+                       class="schedule-calendar-add-link"
+                       title="Добавить занятие">
+                        + Добавить
+                    </a>
                 }
             </div>
-        </div>
-    }
-}
+        }
+    </div>
+</div>
+
+<div class="calendar-legend fade-up">
+    <div class="calendar-legend-item">
+        <span class="calendar-legend-color calendar-legend-today"></span>
+        <span>Текущий день</span>
+    </div>
+
+    <div class="calendar-legend-item">
+        <span class="calendar-legend-color calendar-legend-lesson"></span>
+        <span>Учебное занятие</span>
+    </div>
+
+    <div class="calendar-legend-item">
+        <span class="calendar-legend-color calendar-legend-weekend"></span>
+        <span>Выходной день</span>
+    </div>
+</div>

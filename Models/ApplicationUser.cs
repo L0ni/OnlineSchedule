@@ -16,5 +16,15 @@ namespace OnlineSchedule.Models
 
         [StringLength(260)]
         public string? AvatarPath { get; set; }
+
+        [Display(Name = "Группа")]
+        public int? GroupId { get; set; }
+
+        public Group? Group { get; set; }
+
+        [Display(Name = "Преподаватель")]
+        public int? TeacherId { get; set; }
+
+        public Teacher? Teacher { get; set; }
     }
 }

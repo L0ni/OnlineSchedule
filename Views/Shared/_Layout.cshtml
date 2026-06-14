@@ -68,22 +68,52 @@
                             @if (User.IsInRole("Admin"))
                             {
                                 <li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    <a class="nav-link dropdown-toggle"
+                                       href="#"
+                                       role="button"
+                                       data-bs-toggle="dropdown">
                                         Управление
                                     </a>
 
                                     <ul class="dropdown-menu custom-dropdown">
                                         <li>
-                                            <a class="dropdown-item" asp-controller="Groups" asp-action="Index">Группы</a>
+                                            <a class="dropdown-item"
+                                               asp-controller="Users"
+                                               asp-action="Index">
+                                                Пользователи
+                                            </a>
                                         </li>
+
                                         <li>
-                                            <a class="dropdown-item" asp-controller="Teachers" asp-action="Index">Преподаватели</a>
+                                            <a class="dropdown-item"
+                                               asp-controller="Groups"
+                                               asp-action="Index">
+                                                Группы
+                                            </a>
                                         </li>
+
                                         <li>
-                                            <a class="dropdown-item" asp-controller="Subjects" asp-action="Index">Предметы</a>
+                                            <a class="dropdown-item"
+                                               asp-controller="Teachers"
+                                               asp-action="Index">
+                                                Преподаватели
+                                            </a>
                                         </li>
+
                                         <li>
-                                            <a class="dropdown-item" asp-controller="Rooms" asp-action="Index">Аудитории</a>
+                                            <a class="dropdown-item"
+                                               asp-controller="Subjects"
+                                               asp-action="Index">
+                                                Предметы
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item"
+                                               asp-controller="Rooms"
+                                               asp-action="Index">
+                                                Аудитории
+                                            </a>
                                         </li>
                                     </ul>
                                 </li>
@@ -134,14 +164,10 @@
                             else
                             {
                                 <li class="nav-item">
-                                    <a class="btn btn-light btn-sm login-btn" asp-controller="Account" asp-action="Login">
+                                    <a class="btn btn-light btn-sm login-btn"
+                                       asp-controller="Account"
+                                       asp-action="Login">
                                         Войти
-                                    </a>
-                                </li>
-
-                                <li class="nav-item">
-                                    <a class="btn btn-sm register-btn active-register-btn" asp-controller="Account" asp-action="Register">
-                                        Регистрация
                                     </a>
                                 </li>
                             }

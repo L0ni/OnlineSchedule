@@ -26,19 +26,28 @@
 
 <form asp-action="Index" method="get" class="filter-panel fade-up">
     <div class="row">
-        <div class="col-lg-3 col-md-6 mb-3">
-            <label>Группа</label>
-            <select name="groupId" asp-items="Model.Groups" class="form-control">
-                <option value="">Все группы</option>
-            </select>
-        </div>
+        @if (Model.IsAdmin)
+        {
+            <div class="col-lg-3 col-md-6 mb-3">
+                <label>Группа</label>
 
-        <div class="col-lg-3 col-md-6 mb-3">
-            <label>Преподаватель</label>
-            <select name="teacherId" asp-items="Model.Teachers" class="form-control">
-                <option value="">Все преподаватели</option>
-            </select>
-        </div>
+                <select name="groupId"
+                        asp-items="Model.Groups"
+                        class="form-select custom-select">
+                    <option value="">Все группы</option>
+                </select>
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-3">
+                <label>Преподаватель</label>
+
+                <select name="teacherId"
+                        asp-items="Model.Teachers"
+                        class="form-select custom-select">
+                    <option value="">Все преподаватели</option>
+                </select>
+            </div>
+        }
 
         <div class="col-lg-3 col-md-6 mb-3">
             <label>Предмет</label>

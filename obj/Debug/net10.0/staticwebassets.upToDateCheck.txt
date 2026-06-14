@@ -1,4 +1,3 @@
-wwwroot\css\site.css
 wwwroot\favicon.ico
 wwwroot\js\site.js
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
@@ -61,7 +60,9 @@ wwwroot\lib\jquery\dist\jquery.slim.js
 wwwroot\lib\jquery\dist\jquery.slim.min.js
 wwwroot\lib\jquery\dist\jquery.slim.min.map
 wwwroot\lib\jquery\LICENSE.txt
-C:\C#\OnlineSchedule\OnlineSchedule\wwwroot\css\site.css
+wwwroot\uploads\avatars\34de299019aa4a81b006efc7a62b8288.jpg
+wwwroot\uploads\avatars\dd2c465c3d0c4319b1699b8d4d2ea859.png
+wwwroot\css\site.css
 C:\C#\OnlineSchedule\OnlineSchedule\wwwroot\favicon.ico
 C:\C#\OnlineSchedule\OnlineSchedule\wwwroot\js\site.js
 C:\C#\OnlineSchedule\OnlineSchedule\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
@@ -123,3 +124,4 @@ C:\C#\OnlineSchedule\OnlineSchedule\wwwroot\lib\jquery\dist\jquery.slim.js
 C:\C#\OnlineSchedule\OnlineSchedule\wwwroot\lib\jquery\dist\jquery.slim.min.js
 C:\C#\OnlineSchedule\OnlineSchedule\wwwroot\lib\jquery\dist\jquery.slim.min.map
 C:\C#\OnlineSchedule\OnlineSchedule\wwwroot\lib\jquery\LICENSE.txt
+C:\C#\OnlineSchedule\OnlineSchedule\wwwroot\css\site.css
